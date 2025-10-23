@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voyago — Travel Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-stroke: rgba(255,255,255,0.12);
+      --muted: rgba(255,255,255,0.85);
+      --accent: #ffffff;
+      --card-dark: rgba(10,14,20,0.6);
+      --primary: #00b4d8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins", sans-serif;
+      color:var(--muted);
+      background:#0b2433;
+    }
+
+    /* ===== Hero Background ===== */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      background:url('https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2020/10/09/0656/Park-Hyatt-Kyoto-P219-Exterior.jpg/Park-Hyatt-Kyoto-P219-Exterior.16x9.jpg?imwidth=1920') center/cover no-repeat fixed;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    /* ===== Frosted Glass Frame ===== */
+    .frame {
+      width:100%;
+      max-width:1400px;
+      border-radius:36px;
+      padding:32px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--glass-stroke);
+      box-shadow:0 10px 40px rgba(3,12,20,0.6);
+      backdrop-filter: blur(6px) saturate(1.2);
+      transition:transform 0.3s ease;
+    }
+    .frame:hover { transform:scale(1.01); }
+
+    /* ===== Navigation ===== */
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand {font-weight:700;font-size:18px;color:var(--accent);}
+    .nav-links{display:flex;gap:18px;align-items:center;}
+    .nav-links a{
+      text-decoration:none;
+      color:rgba(255,255,255,0.85);
+      font-size:14px;
+      position:relative;
+      transition:color .3s;
+    }
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      bottom:-5px;left:0;
+      width:0%;height:2px;
+      background:var(--primary);
+      transition:width .3s;
+    }
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+    .nav-links a:hover::after{ width:100%; }
+
+    .btn {
+      background:rgba(255,255,255,0.1);
+      color:#fff;
+      border:none;
+      padding:8px 16px;
+      border-radius:999px;
+      font-size:13px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all .3s;
+    }
+    .btn:hover {
+      background:var(--primary);
+      box-shadow:0 4px 12px rgba(0,180,216,0.5);
+      transform:translateY(-2px);
+    }
+
+    /* ===== Hero Text ===== */
+    .hero-content{text-align:center;max-width:900px;margin:40px auto;}
+    .hero h1{
+      font-size:36px;
+      color:#fff;
+      margin-bottom:12px;
+      text-shadow:0 4px 30px rgba(0,0,0,0.6);
+    }
+    .hero p.sub{
+      font-size:15px;
+      color:rgba(255,255,255,0.85);
+      margin-bottom:20px;
+    }
+
+    /* ===== Chips ===== */
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .chip{
+      background:rgba(255,255,255,0.08);
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.1);
+      font-size:13px;
+      cursor:pointer;
+      transition:all .3s ease;
+    }
+    .chip:hover{
+      background:var(--primary);
+      color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 5px 12px rgba(0,180,216,0.4);
+    }
+
+    /* ===== Section Title ===== */
+    .section-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin:32px 0 18px;
+      flex-wrap:wrap;
+    }
+    .section-top .left{font-weight:600;color:#fff;}
+    .section-top .right{font-size:13px;color:rgba(255,255,255,0.8);}
+
+    /* ===== Cards ===== */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+      gap:20px;
+    }
+    .card{
+      background:rgba(255,255,255,0.08);
+      border-radius:18px;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 6px 20px rgba(0,0,0,0.3);
+      transition:transform .4s ease, box-shadow .4s ease;
+      cursor:pointer;
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 12px 30px rgba(0,180,216,0.3);
+    }
+
+    .card .media{
+      height:190px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      transition:transform .5s ease;
+    }
+    .card:hover .media{ transform:scale(1.05); }
+
+    .badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:rgba(0,0,0,0.6);
+      padding:6px 10px;
+      font-size:12px;
+      border-radius:8px;
+      color:#fff;
+    }
+    .fav{
+      position:absolute;
+      right:12px;
+      top:12px;
+      background:rgba(255,255,255,0.08);
+      width:36px;height:36px;
+      border-radius:50%;
+      display:grid;place-items:center;
+      transition:background .3s ease;
+    }
+    .fav:hover{background:var(--primary);}
+
+    .card-body{padding:16px;color:#fff;}
+    .card-title{font-weight:700;margin-bottom:6px;}
+    .card-desc{font-size:13px;color:rgba(255,255,255,0.85);margin-bottom:10px;}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .tag{
+      background:rgba(255,255,255,0.08);
+      border-radius:6px;
+      padding:5px 8px;
+      font-size:11px;
+      transition:background .3s;
+    }
+    .tag:hover{background:var(--primary);color:#fff;}
+
+    .price{font-size:18px;font-weight:700;color:#fff;}
+    .price small{font-size:12px;color:rgba(255,255,255,0.8);}
+
+    /* ===== Partners ===== */
+    .partners{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:32px;
+    }
+    .partners img{
+      height:22px;
+      filter:grayscale(100%) brightness(1.8);
+      opacity:0.9;
+      transition:filter .3s ease, transform .3s ease;
+    }
+    .partners img:hover{
+      filter:none;
+      transform:translateY(-3px) scale(1.05);
+    }
+
+    /* ===== Responsiveness ===== */
+    @media(max-width:480px){
+      .hero h1{font-size:28px;}
+      .frame{padding:20px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="frame">
+
+      <!-- Navigation -->
+      <div class="nav">
+        <div class="brand">Voyago</div>
+        <div class="nav-links">
+          <a href="#">Homepage</a>
+          <a href="#">Vacation</a>
+          <a href="#">Hotels</a>
+          <a href="#">All in One</a>
+          <a href="#">Car Rental</a>
+        </div>
+        <button class="btn">Register</button>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="hero-content">
+        <h1>Start Your Journey to Your Dream Destination</h1>
+        <p class="sub">Discover stunning locations, plan with ease, and create memories that last a lifetime.</p>
+        <div class="hero-actions">
+          <div class="chip">🏨 Hotels</div>
+          <div class="chip">🚗 Car Rental</div>
+          <div class="chip">🎫 Events</div>
+        </div>
+      </div>
+
+      <!-- Section Title -->
+      <div class="section-top">
+        <div class="left">Best Hotels in Kyoto, Japan</div>
+        <div class="right">⭐ Top Rated · Updated 2025</div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cards">
+        <div class="card">
+          <div class="media" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.wHrz25NA_HKcYeKp7iraQwHaEK?pid=Api&P=0&h=180')">
+            <div class="badge">⭐ 4.7/5</div>
+            <div class="fav">♡</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Sakura Haven Kyoto</div>
+            <div class="card-desc">A boutique hotel offering vegetarian breakfast and a central location in Kyoto.</div>
+            <div class="tags">
+              <div class="tag">Free Wi-Fi</div><div class="tag">Kitchen</div><div class="tag">4 Beds</div>
+            </div>
+            <div class="price">$180 <small>/night</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="media" style="background-image:url('https://tse3.mm.bing.net/th/id/OIP.GBk5CKA32yzZ4A3xkz_SLwHaEL?pid=Api&P=0&h=180')">
+            <div class="badge">⭐ 4.6/5</div>
+            <div class="fav">♡</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Kyoto Zen Retreat</div>
+            <div class="card-desc">Known for its peaceful garden views and authentic Japanese-style rooms.</div>
+            <div class="tags">
+              <div class="tag">Massage</div><div class="tag">Spa</div><div class="tag">Breakfast</div>
+            </div>
+            <div class="price">$120 <small>/night</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="media" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.1qAKtao_tLIXbf_9jvs_UAHaEK?pid=Api&P=0&h=180')">
+            <div class="badge">⭐ 4.9/5</div>
+            <div class="fav">♡</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Zenith Garden Inn</div>
+            <div class="card-desc">Featuring modern amenities with a touch of Japanese tradition.</div>
+            <div class="tags">
+              <div class="tag">Free Wi-Fi</div><div class="tag">Parking</div><div class="tag">Spa</div>
+            </div>
+            <div class="price">$205 <small>/night</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="media" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.004pfyIIHZ-279N2wZ_FDAHaE8?pid=Api&P=0&h=180')">
+            <div class="badge">⭐ 4.8/5</div>
+            <div class="fav">♡</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Kyoto Modern House</div>
+            <div class="card-desc">A perfect blend of modern architecture and cultural elegance.</div>
+            <div class="tags">
+              <div class="tag">Wi-Fi</div><div class="tag">Family</div><div class="tag">Luxury</div>
+            </div>
+            <div class="price">$150 <small>/night</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partners -->
+      <div class="partners">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Booking.com_logo.svg" alt="Booking.com">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Airbnb_Logo_Bélo.svg" alt="Airbnb">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Expedia_2018_logo.svg" alt="Expedia">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Tripadvisor_logo.svg" alt="Tripadvisor">
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
